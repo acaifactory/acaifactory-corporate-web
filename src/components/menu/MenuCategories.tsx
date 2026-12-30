@@ -43,7 +43,7 @@ export function MenuCategories() {
         aria-label="Categorías del menú"
         className="sticky top-[var(--site-header-height,7rem)] z-40 border-b border-gray-200 bg-white/95 backdrop-blur-sm"
       >
-        <div className="mx-auto flex w-full max-w-[1920px] flex-nowrap items-stretch justify-start gap-2 overflow-x-auto px-3 py-3 sm:gap-4 sm:px-5 sm:py-5 lg:flex-wrap lg:justify-center lg:gap-8 lg:px-10 lg:py-10">
+        <div className="mx-auto flex w-full max-w-[1672px] flex-wrap items-stretch justify-center gap-2 px-3 py-3 sm:gap-3 sm:px-5 sm:py-4 lg:px-8 lg:py-5">
           {menuCategories.map((category) => {
             const selected = category.id === activeId;
             return (
@@ -56,7 +56,7 @@ export function MenuCategories() {
                 aria-controls={`menu-panel-${category.id}`}
                 onClick={() => selectCategory(category.id)}
                 className={cn(
-                  "font-display min-h-10 min-w-[7rem] shrink-0 rounded-full px-4 py-2 text-sm font-extrabold uppercase leading-tight tracking-wide transition sm:min-h-12 sm:min-w-[9rem] sm:px-5 sm:py-3 sm:text-base lg:min-w-0 lg:flex-none lg:px-20 lg:py-10 lg:text-[3.5rem]",
+                  "font-display min-h-11 rounded-full px-3 py-2 text-xs font-extrabold uppercase leading-snug tracking-wide transition sm:px-5 sm:py-3 sm:text-sm lg:px-7 lg:text-lg",
                   selected
                     ? "bg-magenta-neon text-white shadow-[0_16px_64px_rgba(255,20,147,0.35)]"
                     : "bg-gray-100 text-ink hover:bg-gray-200"
@@ -73,18 +73,31 @@ export function MenuCategories() {
         role="tabpanel"
         id={`menu-panel-${active.id}`}
         aria-labelledby={`menu-tab-${active.id}`}
-        className="w-full bg-white pt-7 sm:pt-8 lg:pt-0"
+        className="w-full bg-white px-3 py-4 sm:px-5 sm:py-6 lg:px-8"
       >
-        {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img
-          key={active.id}
-          src={active.image}
-          alt={active.alt}
-          className="block h-auto w-full"
-          width={3072}
-          height={2048}
-          decoding="async"
-        />
+        <div className="mx-auto w-full max-w-[1672px]">
+          <a
+            href={active.image}
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label={`Ver menú de ${active.label} en tamaño completo (abre otra pestaña)`}
+            className="block overflow-hidden rounded-lg focus-visible:outline-2 focus-visible:outline-magenta-neon"
+          >
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img
+              key={active.id}
+              src={active.image}
+              alt={active.alt}
+              className="block h-auto w-full object-contain"
+              width={active.width}
+              height={active.height}
+              decoding="async"
+            />
+          </a>
+          <p className="mt-3 text-center text-sm text-gray-700 sm:hidden">
+            Toca el menú para verlo en tamaño completo.
+          </p>
+        </div>
       </section>
     </>
   );
