@@ -1,30 +1,8 @@
 import type { Metadata } from "next";
-import { Outfit, Allura } from "next/font/google";
 import { SiteHeader } from "@/components/layout/SiteHeader";
 import { SiteFooter } from "@/components/layout/SiteFooter";
 import { siteConfig } from "@/lib/site";
 import "./globals.css";
-
-const outfit = Outfit({
-  subsets: ["latin"],
-  variable: "--font-body",
-  weight: ["400", "500", "600", "700", "800", "900"],
-  display: "swap",
-});
-
-const display = Outfit({
-  subsets: ["latin"],
-  variable: "--font-display",
-  weight: ["600", "700", "800", "900"],
-  display: "swap",
-});
-
-const script = Allura({
-  weight: "400",
-  subsets: ["latin"],
-  variable: "--font-script",
-  display: "swap",
-});
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteConfig.url),
@@ -46,7 +24,13 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en">
-      <body className={`${outfit.variable} ${display.variable} ${script.variable} font-sans antialiased`}>
+      <head>
+        <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Allura&family=Outfit:wght@400;500;600;700;800;900&display=swap" />
+        <style>{`:root { --font-body: Outfit, sans-serif; --font-display: Outfit, sans-serif; --font-script: Allura, cursive; }`}</style>
+      </head>
+      <body className="font-sans antialiased">
         <SiteHeader />
         <main>{children}</main>
         <SiteFooter />
