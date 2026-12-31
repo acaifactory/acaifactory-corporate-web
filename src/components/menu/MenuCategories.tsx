@@ -33,6 +33,7 @@ export function MenuCategories() {
     if (window.location.hash !== next) {
       window.history.replaceState(null, "", next);
     }
+    window.scrollTo({ top: 0, behavior: "instant" });
   }, []);
 
   const active = menuCategories.find((c) => c.id === activeId) ?? menuCategories[0];
@@ -43,7 +44,7 @@ export function MenuCategories() {
         aria-label="Categorías del menú"
         className="sticky top-[var(--site-header-height,7rem)] z-40 border-b border-gray-200 bg-white/95 backdrop-blur-sm"
       >
-        <div className="mx-auto flex w-full max-w-[1672px] flex-wrap items-stretch justify-center gap-2 px-3 py-3 sm:gap-3 sm:px-5 sm:py-4 lg:px-8 lg:py-5">
+        <div role="tablist" className="flex w-full flex-wrap items-stretch justify-center gap-2 px-3 py-3 sm:gap-3 sm:px-5 sm:py-4 lg:px-8 lg:py-5">
           {menuCategories.map((category) => {
             const selected = category.id === activeId;
             return (
@@ -73,31 +74,25 @@ export function MenuCategories() {
         role="tabpanel"
         id={`menu-panel-${active.id}`}
         aria-labelledby={`menu-tab-${active.id}`}
-        className="w-full bg-white px-3 py-4 sm:px-5 sm:py-6 lg:px-8"
+        className="w-full bg-white"
       >
-        <div className="mx-auto w-full max-w-[1672px]">
-          <a
-            href={active.image}
-            target="_blank"
-            rel="noopener noreferrer"
-            aria-label={`Ver menú de ${active.label} en tamaño completo (abre otra pestaña)`}
-            className="block overflow-hidden rounded-lg focus-visible:outline-2 focus-visible:outline-magenta-neon"
-          >
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img
-              key={active.id}
-              src={active.image}
-              alt={active.alt}
-              className="block h-auto w-full object-contain"
-              width={active.width}
-              height={active.height}
-              decoding="async"
-            />
-          </a>
-          <p className="mt-3 text-center text-sm text-gray-700 sm:hidden">
-            Toca el menú para verlo en tamaño completo.
-          </p>
-        </div>
+        <picture key={active.id} className="block w-full" data-menu-art="responsive">
+          <source
+            media="(max-width: 767px), (max-width: 1023px) and (orientation: portrait)"
+            srcSet={active.mobileImage}
+            width={active.mobileWidth}
+            height={active.mobileHeight}
+          />
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img
+            src={active.image}
+            alt={active.alt}
+            className="block h-auto w-full object-contain"
+            width={active.width}
+            height={active.height}
+            decoding="async"
+          />
+        </picture>
       </section>
     </>
   );
