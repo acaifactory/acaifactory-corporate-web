@@ -67,32 +67,30 @@ canvas {
   max-width: 100%;
 }
 
-/* ─── Official site header — ONE line, left at 1in, edge-to-edge, fluid large text ─── */
+/* ─── Official site header — compact, responsive desktop navigation ─── */
+:root { --site-header-height: 64px; }
 .site-header {
   left: 0;
   right: 0;
-  width: 100vw;
+  width: 100%;
   max-width: none;
   margin: 0;
-  --header-offset-left: 1in;
-  --header-offset-right: 0.5in;
-  /* Desktop nav readability trial — 36pt, kept in one nowrap line. */
-  --header-nav-size: 36pt;
-  --header-btn-font: 32pt;
-  --header-gap: 4ch;
-  --header-pad-y: calc(clamp(10px, 0.75vw, 18px) + 2pt);
-  --header-btn-pad-y: clamp(7px, 0.5vw, 12px);
-  --header-btn-pad-x: clamp(10px, 0.75vw, 20px);
-  --header-btn-icon: clamp(18px, 1vw, 24px);
-  --site-header-height: calc(var(--header-pad-y) * 2 + var(--header-btn-pad-y) * 2 + var(--header-btn-font) * 1.15);
+  --header-offset-left: clamp(8px, 1.1vw, 20px);
+  --header-offset-right: var(--header-offset-left);
+  --header-nav-size: clamp(11px, 0.97vw, 16px);
+  --header-btn-font: var(--header-nav-size);
+  --header-gap: clamp(6px, 0.75vw, 16px);
+  --header-pad-y: 8px;
+  --header-btn-pad-y: 9px;
+  --header-btn-pad-x: 10px;
+  --header-btn-icon: 16px;
 }
 
 .site-header-bar {
-  width: 100vw;
+  width: 100%;
   max-width: none;
   margin: 0;
-  overflow-x: auto;
-  overflow-y: hidden;
+  overflow: visible;
   -webkit-overflow-scrolling: touch;
   scrollbar-width: thin;
   scrollbar-color: rgba(255, 20, 147, 0.45) transparent;
@@ -108,12 +106,12 @@ canvas {
 }
 
 .site-header-nav {
-  display: inline-flex;
-  width: max-content;
-  min-width: 100%;
-  flex-wrap: nowrap;
+  display: flex;
+  width: 100%;
+  min-height: var(--site-header-height);
+  flex-wrap: wrap;
   align-items: center;
-  justify-content: flex-start;
+  justify-content: center;
   gap: var(--header-gap);
   padding-top: var(--header-pad-y);
   padding-bottom: var(--header-pad-y);
@@ -136,7 +134,7 @@ canvas {
   font-size: var(--header-btn-font);
   line-height: 1;
   padding: var(--header-btn-pad-y) var(--header-btn-pad-x);
-  border-width: clamp(3px, 0.225vw, 4.5px);
+  border-width: 2px;
   flex-shrink: 0;
   white-space: nowrap;
 }
@@ -144,6 +142,10 @@ canvas {
 .site-header-btn-icon {
   width: var(--header-btn-icon);
   height: var(--header-btn-icon);
+}
+
+@media (min-width: 1024px) and (max-width: 1199px) {
+  :root { --site-header-height: 80px; }
 }
 
 .home-hero-primary-actions {
@@ -160,6 +162,7 @@ canvas {
 @media (max-width: 1023px) {
   :root {
     --mobile-safe-gap: max(1rem, env(safe-area-inset-left));
+    --site-header-height: 72px;
   }
 
   html,
@@ -194,7 +197,7 @@ canvas {
 }
 
 @media (max-width: 640px) {
-  .site-header {
+  :root, .site-header {
     --site-header-height: 64px;
   }
 }
@@ -796,4 +799,3 @@ canvas {
   0%, 100% { transform: translateY(0) rotate(0deg); }
   50% { transform: translateY(-12px) rotate(8deg); }
 }
-
