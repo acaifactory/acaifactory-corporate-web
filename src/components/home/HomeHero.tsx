@@ -61,18 +61,18 @@ export function HomeHero() {
           aria-label="Açaí Factory — A Taste of Brasil"
         />
 
-        {/* Logo — ~5in, below header (+2.5in from prior position) */}
+        {/* Medium circular logo, below the header without covering the headline */}
         <Link
           href={routes.home}
-          className="absolute left-4 top-20 z-[60] hidden shrink-0 sm:left-6 sm:top-24 lg:left-[1.5%] lg:top-[2.5in] lg:block"
+          className="absolute left-[1.2%] top-[calc(var(--site-header-height,64px)_+_0.5rem)] z-20 hidden shrink-0 lg:block"
           aria-label="Açaí Factory — Home"
         >
           <Image
             src={homeImages.logo}
             alt={siteConfig.name}
-            width={480}
-            height={480}
-            className="h-28 w-28 rounded-full object-cover shadow-[0_8px_40px_rgba(0,0,0,0.35)] sm:h-36 sm:w-36 lg:h-[5in] lg:w-[5in] lg:max-h-[min(5in,42vh)] lg:max-w-[min(5in,42vh)]"
+            width={256}
+            height={256}
+            className="block aspect-square h-auto w-[clamp(88px,8vw,150px)] rounded-full object-contain shadow-[0_8px_24px_rgba(0,0,0,0.25)]"
             priority
           />
         </Link>
